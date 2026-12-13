@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Engineer Youssef Ashri El-Touni | منصة البكالوريا المصرية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+--bg-dark: #090d16;
+--bg-card: #111827;
+--bg-soft: #1e293b;
+--primary: #6366f1;
+--secondary: #06b6d4;
+--gold: #f59e0b;
+--emerald: #10b981;
+--rose: #f43f5e;
+--text: #f8fafc;
+--muted: #94a3b8;
+--border: rgba(148, 163, 184, 0.16);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Cairo', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(--bg-dark);
+color: var(--text);
+line-height: 1.7;
+overflow-x: hidden;
+}
+
+#gateBox {
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 24px 16px;
+background:
+radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.25), transparent 45%),
+radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.2), transparent 45%),
+#070b14;
+}
+
+.gate-card {
+width: 100%;
+max-width: 450px;
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 24px;
+padding: 28px 22px;
+text-align: center;
+box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+
+.gate-emblem {
+width: 68px;
+height: 68px;
+margin: 0 auto 14px;
+border-radius: 18px;
+background: linear-gradient(135deg, var(--gold), #ea580c);
+color: #fff;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.8rem;
+}
+
+.gate-pill {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: rgba(99, 102, 241, 0.18);
+border: 1px solid rgba(129, 140, 248, 0.35);
+color: #e0e7ff;
+padding: 5px 14px;
+border-radius: 50px;
+font-size: 0.84rem;
+font-weight: 800;
+margin-bottom: 10px;
+}
+
+.pass-input {
+width: 100%;
+padding: 12px 14px;
+margin: 16px 0 8px;
+border-radius: 13px;
+border: 1px solid var(--border);
+background: var(--bg-soft);
+color: var(--text);
+font-size: 1rem;
+font-weight: 700;
+text-align: center;
+}
+
+.gate-msg {
+min-height: 22px;
+color: #fda4af;
+font-size: 0.85rem;
+font-weight: 700;
+margin-bottom: 10px;
+}
+
+#platformContent {
+display: none;
+}
+
+.navbar {
+position: sticky;
+top: 0;
+z-index: 900;
+background: rgba(9, 13, 22, 0.92);
+backdrop-filter: blur(14px);
+border-bottom: 1px solid var(--border);
+}
+
+.nav-wrap {
+max-width: 1240px;
+margin: auto;
+padding: 14px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 14px;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+text-decoration: none;
+color: var(--text);
+}
+
+.brand-mark {
+width: 44px;
+height: 44px;
+border-radius: 13px;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+color: #fff;
+}
+
+.brand-name {
+font-size: 1.02rem;
+font-weight: 900;
+display: block;
+line-height: 1.2;
+}
+
+.brand-role {
+font-size: 0.75rem;
+color: var(--gold);
+font-weight: 700;
+}
+
+.nav-menu {
+display: flex;
+list-style: none;
+gap: 20px;
+}
+
+.nav-menu a {
+text-decoration: none;
+color: var(--text);
+font-weight: 700;
+font-size: 0.92rem;
+display: inline-flex;
+align-items: center;
+gap: 7px;
+}
+
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 11px 20px;
+border-radius: 12px;
+font-weight: 800;
+font-size: 0.92rem;
+border: none;
+cursor: pointer;
+text-decoration: none;
+transition: 0.2s;
+}
+
+.btn-glow {
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+color: #fff;
+}
+
+.btn-dark {
+background: var(--bg-soft);
+color: var(--text);
+border: 1px solid var(--border);
+}
+
+.btn-emerald {
+background: var(--emerald);
+color: #052e16;
+}
+
+.hero {
+padding: 64px 20px 54px;
+background:
+radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.22), transparent 45%),
+radial-gradient(circle at 15% 80%, rgba(6, 182, 212, 0.18), transparent 45%),
+var(--bg-dark);
+border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+max-width: 1240px;
+margin: auto;
+display: grid;
+grid-template-columns: 1.2fr 0.8fr;
+gap: 34px;
+align-items: center;
+}
+
+.top-pill {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(245, 158, 11, 0.14);
+border: 1px solid rgba(245, 158, 11, 0.35);
+color: #fde68a;
+padding: 6px 16px;
+border-radius: 50px;
+font-size: 0.84rem;
+font-weight: 800;
+margin-bottom: 14px;
+}
+
+.hero h1 {
+font-size: 2.5rem;
+font-weight: 900;
+line-height: 1.28;
+margin-bottom: 14px;
+}
+
+.hero h1 span {
+background: linear-gradient(135deg, #818cf8, #22d3ee, #fbbf24);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.hero p {
+color: var(--muted);
+font-size: 1.04rem;
+margin-bottom: 24px;
+}
+
+.hero-btns {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 28px;
+}
+
+.hero-metrics {
+display: grid;
+grid-template-columns: repeat(3, minmax(120px, 1fr));
+gap: 14px;
+}
+
+.metric-box {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 14px;
+}
+
+.metric-box i {
+font-size: 1.2rem;
+color: var(--secondary);
+margin-bottom: 6px;
+display: block;
+}
+
+.metric-box strong {
+font-size: 1.2rem;
+font-weight: 900;
+display: block;
+}
+
+.metric-box span {
+font-size: 0.8rem;
+color: var(--muted);
+}
+
+.showcase-card {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 22px;
+padding: 24px;
+}
+
+.eng-banner {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 14px;
+border-radius: 16px;
+background: rgba(99, 102, 241, 0.14);
+border: 1px solid rgba(129, 140, 248, 0.3);
+margin-bottom: 16px;
+}
+
+.eng-avatar {
+width: 46px;
+height: 46px;
+border-radius: 13px;
+background: linear-gradient(135deg, var(--gold), #ea580c);
+color: #fff;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+flex-shrink: 0;
+}
+
+.icon-mosaic {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+
+.mosaic-tile {
+background: var(--bg-soft);
+border: 1px solid var(--border);
+border-radius: 15px;
+padding: 14px;
+}
+
+.mosaic-tile i {
+width: 36px;
+height: 36px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.05rem;
+margin-bottom: 8px;
+}
+
+.t-blue i { background: rgba(6, 182, 212, 0.18); color: #22d3ee; }
+.t-purple i { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+.t-gold i { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+.t-green i { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+
+section {
+max-width: 1240px;
+margin: auto;
+padding: 60px 20px;
+}
+
+.sec-head {
+text-align: center;
+margin-bottom: 34px;
+}
+
+.sec-head h2 {
+font-size: 1.9rem;
+font-weight: 900;
+margin-bottom: 8px;
+}
+
+.sec-head p {
+color: var(--muted);
+}
+
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+gap: 20px;
+}
+
+.panel-card {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 22px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+}
+
+.card-head-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 14px;
+}
+
+.badge-soft {
+font-size: 0.76rem;
+font-weight: 800;
+padding: 4px 12px;
+border-radius: 50px;
+background: rgba(99, 102, 241, 0.18);
+color: #c7d2fe;
+}
+
+.source-note {
+margin-top: 12px;
+padding: 10px 12px;
+border-radius: 12px;
+background: rgba(16, 185, 129, 0.08);
+border: 1px dashed rgba(16, 185, 129, 0.35);
+font-size: 0.84rem;
+color: #a7f3d0;
+}
+
+.quiz-shell {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 22px;
+padding: 26px;
+}
+
+.quiz-bar {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 14px;
+padding-bottom: 16px;
+border-bottom: 1px solid var(--border);
+margin-bottom: 20px;
+}
+
+select.dark-select {
+background: var(--bg-soft);
+color: var(--text);
+border: 1px solid var(--border);
+padding: 10px 14px;
+border-radius: 12px;
+font-weight: 700;
+min-width: 240px;
+}
+
+.q-box {
+background: var(--bg-soft);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 18px;
+margin-bottom: 16px;
+}
+
+.q-box h4 {
+margin-bottom: 12px;
+font-size: 1.02rem;
+}
+
+.choice-row {
+display: flex;
+align-items: center;
+gap: 10px;
+background: var(--bg-card);
+border: 1px solid var(--border);
+padding: 10px 14px;
+border-radius: 12px;
+margin-bottom: 8px;
+cursor: pointer;
+}
+
+.answer-note {
+display: none;
+margin-top: 10px;
+padding: 10px 14px;
+border-radius: 12px;
+background: rgba(6, 182, 212, 0.12);
+border: 1px solid rgba(6, 182, 212, 0.3);
+color: #cffafe;
+font-size: 0.88rem;
+}
+
+.result-box {
+display: none;
+margin-top: 18px;
+padding: 16px;
+border-radius: 14px;
+font-weight: 800;
+}
+
+.timer-layout {
+display: grid;
+grid-template-columns: 1.15fr 0.85fr;
+gap: 24px;
+}
+
+.timer-box {
+background: var(--bg-card);
+border: 1px solid var(--border);
+border-radius: 22px;
+padding: 26px;
+text-align: center;
+}
+
+.chip-group {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 8px;
+margin: 16px 0;
+}
+
+.chip-btn {
+padding: 8px 14px;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: var(--bg-soft);
+color: var(--text);
+font-weight: 700;
+cursor: pointer;
+}
+
+.chip-btn.active {
+background: var(--primary);
+border-color: var(--primary);
+color: #fff;
+}
+
+.digital-clock {
+font-size: 3.3rem;
+font-weight: 900;
+color: var(--secondary);
+margin: 14px 0;
+letter-spacing: 3px;
+}
+
+.task-form {
+display: flex;
+gap: 8px;
+margin: 14px 0;
+}
+
+.task-form input {
+flex: 1;
+padding: 11px 14px;
+border-radius: 12px;
+border: 1px solid var(--border);
+background: var(--bg-soft);
+color: var(--text);
+}
+
+.task-items {
+list-style: none;
+max-height: 230px;
+overflow-y: auto;
+}
+
+.task-items li {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: var(--bg-soft);
+border: 1px solid var(--border);
+padding: 10px 13px;
+border-radius: 12px;
+margin-bottom: 8px;
+font-weight: 700;
+font-size: 0.92rem;
+}
+
+footer {
+border-top: 1px solid var(--border);
+background: #060911;
+text-align: center;
+padding: 34px 20px;
+color: var(--muted);
+}
+
+.footer-pill {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(245, 158, 11, 0.12);
+border: 1px solid rgba(245, 158, 11, 0.3);
+color: #fde68a;
+padding: 6px 16px;
+border-radius: 50px;
+font-weight: 800;
+margin-bottom: 10px;
+}
+
+@media (max-width: 920px) {
+.hero-grid, .timer-layout { grid-template-columns: 1fr; }
+.hero h1 { font-size: 2.05rem; }
+.nav-menu { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="gateBox">
+<div class="gate-card">
+<div class="gate-emblem"><i class="fa-solid fa-graduation-cap"></i></div>
+<div class="gate-pill"><i class="fa-solid fa-crown" style="color:var(--gold)"></i> Engineer Youssef Ashri El-Touni</div>
+<h1 style="font-size:1.5rem; font-weight:900; margin-bottom:6px;">منصة البكالوريا المصرية</h1>
+<p style="color:var(--muted); font-size:0.88rem;">أدخل الباسورد لفتح المنصة</p>
+
+<input type="text" id="passField" class="pass-input" value="Youssef2026" placeholder="الباسورد..." />
+<div class="gate-msg" id="gateMsg"></div>
+
+<button type="button" id="openPlatformBtn" class="btn btn-glow" style="width:100%; padding:12px;">
+<i class="fa-solid fa-right-to-bracket"></i> دخول إلى المنصة
+</button>
+
+<div style="margin-top:14px; font-size:0.78rem; color:var(--muted);">
+الباسورد الافتراضي: <strong style="color:#fff;">Youssef2026</strong>
+</div>
+</div>
+</div>
+
+<div id="platformContent">
+<nav class="navbar">
+<div class="nav-wrap">
+<a href="#" class="brand">
+<div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+<div>
+<span class="brand-name">منصة البكالوريا المصرية</span>
+<span class="brand-role"><i class="fa-solid fa-shield-halved"></i> Engineer Youssef Ashri El-Touni</span>
+</div>
+</a>
+<ul class="nav-menu">
+<li><a href="#books"><i class="fa-solid fa-book"></i> الكتب والمصادر</a></li>
+<li><a href="#quizzes"><i class="fa-solid fa-circle-question"></i> الكويزات</a></li>
+<li><a href="#timer"><i class="fa-solid fa-stopwatch"></i> تايمر المذاكرة</a></li>
+</ul>
+<button type="button" id="lockPlatformBtn" class="btn btn-dark">
+<i class="fa-solid fa-lock"></i> قفل
+</button>
+</div>
+</nav>
+
+<header class="hero">
+<div class="hero-grid">
+<div>
+<div class="top-pill">
+<i class="fa-solid fa-crown"></i>
+<span>إشراف وتطوير: Engineer Youssef Ashri El-Touni</span>
+</div>
+<h1>منظومة متكاملة لطلاب <span>البكالوريا المصرية</span></h1>
+<p>كل الكتب والمصادر المعتمدة، كويزات جاهزة لكل مادة مع تصحيح فوري وتفسير علمي، وتايمر مذاكرة وقائمة مهام يومية.</p>
+<div class="hero-btns">
+<a href="#books" class="btn btn-glow"><i class="fa-solid fa-book-open-reader"></i> الكتب والمصادر</a>
+<a href="#timer" class="btn btn-dark"><i class="fa-solid fa-hourglass-start"></i> تايمر المذاكرة</a>
+</div>
+<div class="hero-metrics">
+<div class="metric-box">
+<i class="fa-solid fa-layer-group"></i>
+<strong id="modulesCount">4 مصادر</strong>
+<span>معتمدة وموثقة</span>
+</div>
+<div class="metric-box">
+<i class="fa-solid fa-clipboard-check"></i>
+<strong id="quizzesCount">6 كويزات</strong>
+<span>تصحيح فوري وتفسير</span>
+</div>
+<div class="metric-box">
+<i class="fa-solid fa-bell-concierge"></i>
+<strong>24/7</strong>
+<span>تايمر ومهام يومية</span>
+</div>
+</div>
+</div>
+
+<div class="showcase-card">
+<div class="eng-banner">
+<div class="eng-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+<div>
+<div style="font-size:0.76rem; color:#c7d2fe; font-weight:800;">الهوية الهندسية والأكاديمية</div>
+<strong style="font-size:1rem; color:#fff;">Engineer Youssef Ashri El-Touni</strong>
+</div>
+</div>
+
+<div class="icon-mosaic">
+<div class="mosaic-tile t-blue">
+<i class="fa-solid fa-book-bookmark"></i>
+<strong style="display:block; font-size:0.92rem;">كتب ومصادر</strong>
+<span style="font-size:0.78rem; color:var(--muted);">مراجع معتمدة للمواد</span>
+</div>
+<div class="mosaic-tile t-purple">
+<i class="fa-solid fa-brain"></i>
+<strong style="display:block; font-size:0.92rem;">كويزات ذكية</strong>
+<span style="font-size:0.78rem; color:var(--muted);">اختبارات فورية دقيقة</span>
+</div>
+<div class="mosaic-tile t-gold">
+<i class="fa-solid fa-stopwatch-20"></i>
+<strong style="display:block; font-size:0.92rem;">تايمر تركيز</strong>
+<span style="font-size:0.78rem; color:var(--muted);">جلسات 25 / 50 دقيقة</span>
+</div>
+<div class="mosaic-tile t-green">
+<i class="fa-solid fa-list-check"></i>
+<strong style="display:block; font-size:0.92rem;">مهام المذاكرة</strong>
+<span style="font-size:0.78rem; color:var(--muted);">حفظ تلقائي لخطتك</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="books">
+<div class="sec-head">
+<h2><i class="fa-solid fa-book-open" style="color:var(--secondary)"></i> الكتب والمصادر المعتمدة</h2>
+<p>أهم المصادر الرسمية والكتب المعتمدة لطلاب البكالوريا المصرية مع روابط وصول مباشرة.</p>
+</div>
+<div class="cards-grid" id="booksGrid"></div>
+</section>
+
+<section id="quizzes">
+<div class="sec-head">
+<h2><i class="fa-solid fa-circle-question" style="color:var(--primary)"></i> بنك الكويزات التفاعلية</h2>
+<p>اختر المادة وأجب عن الأسئلة للحصول على نتيجتك والتفسير العلمي لكل إجابة فوراً.</p>
+</div>
+
+<div class="quiz-shell">
+<div class="quiz-bar">
+<div>
+<label for="quizSelector" style="display:block; font-weight:800; margin-bottom:5px;">اختر الكويز:</label>
+<select id="quizSelector" class="dark-select"></select>
+</div>
+<div id="quizSourceBadge" class="badge-soft" style="padding:8px 14px;"></div>
+</div>
+
+<div id="quizBody"></div>
+
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+<button type="button" id="evalQuizBtn" class="btn btn-glow"><i class="fa-solid fa-check-double"></i> عرض النتيجة والتفسير</button>
+<button type="button" id="resetQuizBtn" class="btn btn-dark"><i class="fa-solid fa-rotate-right"></i> إعادة المحاولة</button>
+</div>
+
+<div class="result-box" id="quizResultBox"></div>
+</div>
+</section>
+
+<section id="timer">
+<div class="sec-head">
+<h2><i class="fa-solid fa-stopwatch" style="color:var(--gold)"></i> تايمر المذاكرة وقائمة المهام</h2>
+<p>اضبط وقت مذاكرتك بسهولة وتابع مهامك اليومية.</p>
+</div>
+
+<div class="timer-layout">
+<div class="timer-box">
+<div style="display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap;">
+<label for="timerTopicInput" style="font-weight:800;">عنوان الجلسة:</label>
+<input id="timerTopicInput" type="text" value="مذاكرة البكالوريا" style="padding:9px 13px; border-radius:11px; border:1px solid var(--border); background:var(--bg-soft); color:var(--text); font-weight:700;" />
+</div>
+
+<div class="chip-group">
+<button type="button" class="chip-btn active" data-mins="25"><i class="fa-solid fa-fire"></i> 25 دقيقة</button>
+<button type="button" class="chip-btn" data-mins="50"><i class="fa-solid fa-gem"></i> 50 دقيقة</button>
+<button type="button" class="chip-btn" data-mins="10"><i class="fa-solid fa-mug-hot"></i> 10 دقائق راحة</button>
+<button type="button" id="customMinsBtn" class="chip-btn"><i class="fa-solid fa-sliders"></i> مخصص</button>
+</div>
+
+<div class="digital-clock" id="clockText">25:00</div>
+<div id="clockHint" style="color:var(--muted); font-weight:700; margin-bottom:16px;">جاهز للتشغيل</div>
+
+<div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+<button type="button" id="startClockBtn" class="btn btn-emerald"><i class="fa-solid fa-play"></i> ابدأ</button>
+<button type="button" id="stopClockBtn" class="btn btn-dark"><i class="fa-solid fa-pause"></i> إيقاف</button>
+<button type="button" id="resetClockBtn" class="btn btn-glow"><i class="fa-solid fa-rotate"></i> إعادة</button>
+</div>
+
+<div style="display:flex; justify-content:space-around; padding-top:14px; border-top:1px solid var(--border); font-weight:800; font-size:0.9rem;">
+<span><i class="fa-solid fa-trophy" style="color:var(--gold)"></i> جلسات مكتملة: <strong id="doneCount">0</strong></span>
+<span><i class="fa-solid fa-clock" style="color:var(--secondary)"></i> دقائق اليوم: <strong id="minsCount">0</strong></span>
+</div>
+</div>
+
+<div class="panel-card">
+<div>
+<h3 style="margin-bottom:6px;"><i class="fa-solid fa-list-check" style="color:var(--emerald)"></i> مهام المذاكرة</h3>
+<p style="color:var(--muted); font-size:0.88rem;">أضف خطوات مذاكرتك اليومية</p>
+<div class="task-form">
+<input type="text" id="taskField" placeholder="اكتب مهمة مذاكرة..." />
+<button type="button" id="addTaskBtn" class="btn btn-glow"><i class="fa-solid fa-plus"></i></button>
+</div>
+<ul class="task-items" id="taskList"></ul>
+</div>
+<div class="source-note">
+<i class="fa-solid fa-circle-info"></i> بإشراف <strong>Engineer Youssef Ashri El-Touni</strong>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-pill">
+<i class="fa-solid fa-award"></i>
+<span>Engineer Youssef Ashri El-Touni</span>
+</div>
+<p>منصة البكالوريا المصرية © 2026</p>
+</footer>
+</div>
+
+<script>
+const PLATFORM_PASS = 'Youssef2026';
+
+const approvedBooks = [
+{
+title: 'بوابة التعليم الإلكتروني — وزارة التربية والتعليم',
+tag: 'المصدر الرسمي الأول',
+icon: 'fa-building-columns',
+desc: 'تحميل الكتب الدراسية الرسمية، النماذج الاسترشادية، ومواصفات الورقة الامتحانية لنظام البكالوريا المصرية.',
+source: 'moe.gov.eg — الكتب والنماذج الرسمية',
+link: 'https://moe.gov.eg/elearningenterypage/'
+},
+{
+title: 'بنك المعرفة المصري (EKB) — مصادر الوزارة',
+tag: 'محتوى تفاعلي معتمد',
+icon: 'fa-landmark',
+desc: 'منصة المحتوى الرقمي التفاعلي من دار نهضة مصر، بريتانيكا، ويورك برس لجميع مسارات البكالوريا.',
+source: 'ekb.eg — شروحات وفيديوهات وتدريبات',
+link: 'https://www.ekb.eg/'
+},
+{
+title: 'منصة حصص مصر (Hesasmisr)',
+tag: 'مراجعات وبنوك أسئلة',
+icon: 'fa-laptop-file',
+desc: 'بنوك أسئلة شاملة بنظام التقييم الجديد (الاختيار من متعدد) مع نماذج محاكاة للامتحانات النهائية.',
+source: 'hesasmisr.eg — تدريبات معتمدة',
+link: 'https://www.hesasmisr.eg/'
+},
+{
+title: 'دليل الكتب الخارجية المعتمدة (الامتحان / المعاصر / الأضواء)',
+tag: 'تدريبات مكثفة',
+icon: 'fa-book-journal-whills',
+desc: 'أهم المراجع الخارجية المعتمدة للتدريب على أسئلة المستويات العليا والتطبيقات العملية لكل مسار.',
+source: 'بإشراف Engineer Youssef Ashri El-Touni',
+link: '#quizzes'
+}
+ ];
+
+const approvedQuizzes = [
+{
+id: 'physics_bac',
+title: 'كويز الفيزياء — الكهرباء والميكانيكا (البكالوريا)',
+source: 'المصدر: بنك أسئلة وزارة التربية والتعليم وبنك المعرفة (EKB)',
+questions: [
+{
+q: 'إذا زاد طول سلك موصل إلى الضعف وقلت مساحة مقطعه إلى النصف عند ثبوت درجة الحرارة، فإن مقاومته النوعية:',
+options: ['تزداد أربعة أمثال', 'تظل ثابتة لا تتغير', 'تقل إلى الربع'],
+correct: 1,
+explain: 'المقاومة النوعية خاصية فيزيائية مميزة للمادة تتوقف على نوع المادة ودرجة الحرارة فقط.'
+},
+{
+q: 'قذفت كرة رأسياً إلى أعلى؛ عند أقصى ارتفاع تصل إليه الكرة يكون:',
+options: ['سرعتها صفر وعجلتها تساوي عجلة الجاذبية', 'سرعتها وعجلتها تساويان الصفر', 'طاقة حركتها أكبر ما يمكن'],
+correct: 0,
+explain: 'عند أقصى ارتفاع تتوقف الكرة لحظياً وتظل خاضعة لعجلة الجاذبية الأرضية لأسفل.'
+}
+]
+},
+{
+id: 'chem_bac',
+title: 'كويز الكيمياء — العناصر الانتقالية والعضوية',
+source: 'المصدر: كتاب الوزارة + نماذج منصة حصص مصر',
+questions: [
+{
+q: 'تتميز عناصر السلسلة الانتقالية الأولى بتعدد حالات تأكسدها بسبب:',
+options: ['تقارب طاقة المستويين الفرعيين 4s و 3d', 'كبر نصف قطرها الذري جداً', 'امتلاء المستوى الفرعي 3d تماماً'],
+correct: 0,
+explain: 'تقارب طاقة 4s و 3d يسمح بخروج الإلكترونات منهما بالتتابع.'
+}
+]
+},
+{
+id: 'bio_bac',
+title: 'كويز الأحياء — الدعامة والبيولوجيا الجزيئية',
+source: 'المصدر: بنك المعرفة المصري (EKB)',
+questions: [
+{
+q: 'الإنزيم المسؤول عن فك التفاف شريطي DNA وكسر الروابط الهيدروجينية أثناء التضاعف هو:',
+options: ['إنزيم اللولب (Helicase)', 'إنزيم الربط (Ligase)', 'إنزيم البلمرة (Polymerase)'],
+correct: 0,
+explain: 'إنزيم اللولب يفصل شريطي DNA عن بعضهما بكسر الروابط الهيدروجينية.'
+}
+]
+},
+{
+id: 'arabic_bac',
+title: 'كويز اللغة العربية — النحو والبلاغة',
+source: 'المصدر: مواصفات تقييم البكالوريا المصرية',
+questions: [
+{
+q: 'إعراب كلمة (مخلصين) في جملة: "أصبح المصريون مخلصين في عملهم":',
+options: ['خبر أصبح منصوب وعلامة نصبه الياء', 'حال منصوبة بالياء', 'نعت منصوب بالياء'],
+correct: 0,
+explain: 'أصبح من أخوات كان ترفع المبتدأ وتنصب الخبر.'
+}
+]
+},
+{
+id: 'eng_bac',
+title: 'كويز اللغة الإنجليزية — Grammar & Skills',
+source: 'المصدر: Longman Egypt & MoE Practice Tests',
+questions: [
+{
+q: 'Hardly _____ the station when the train left.',
+options: ['had we reached', 'we had reached', 'we reached'],
+correct: 0,
+explain: 'عندما تبدأ الجملة بـ Hardly نستخدم صيغة التقديم: Hardly + had + subject + P.P.'
+}
+]
+},
+{
+id: 'math_bac',
+title: 'كويز الرياضيات — التفاضل والجبر',
+source: 'المصدر: كتاب الوزارة وكتاب المعاصر',
+questions: [
+{
+q: 'إذا كانت ص = جا(3س)، فإن دص/دس تساوي:',
+options: ['3 جتا(3س)', 'جتا(3س)', '-3 جتا(3س)'],
+correct: 0,
+explain: 'مشتقة جا(3س) تساوي 3 جتا(3س).'
+}
+]
+}
+];
+
+const gateBox = document.getElementById('gateBox');
+const platformContent = document.getElementById('platformContent');
+const passField = document.getElementById('passField');
+const gateMsg = document.getElementById('gateMsg');
+
+document.getElementById('openPlatformBtn').addEventListener('click', function () {
+const val = passField.value.trim();
+if (val === PLATFORM_PASS) {
+gateMsg.textContent = '';
+gateBox.style.display = 'none';
+platformContent.style.display = 'block';
+} else {
+gateMsg.textContent = 'الباسورد غلط! اكتب: Youssef2026';
+}
+});
+
+document.getElementById('lockPlatformBtn').addEventListener('click', function () {
+platformContent.style.display = 'none';
+gateBox.style.display = 'flex';
+passField.value = PLATFORM_PASS;
+});
+
+document.getElementById('booksGrid').innerHTML = approvedBooks.map(b => &lt;div class="panel-card"&gt; &lt;div&gt; &lt;div class="card-head-row"&gt; &lt;div class="mosaic-tile t-blue" style="padding:10px; margin:0; border-radius:12px;"&gt; &lt;i class="fa-solid ${b.icon}" style="margin:0;"></i>
+</div>
+<span class="badge-soft">${b.tag}&lt;/span&gt; &lt;/div&gt; &lt;h3 style="font-size:1.1rem; font-weight:800; margin-bottom:8px;"&gt;${b.title}</h3>
+<p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">${b.desc}&lt;/p&gt; &lt;/div&gt; &lt;div&gt; &lt;a href="${b.link}" ${b.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} class="btn btn-dark" style="width:100%; margin-bottom:10px;"&gt; &lt;i class="fa-solid fa-arrow-up-right-from-square"&gt;&lt;/i&gt; فتح المصدر &lt;/a&gt; &lt;div class="source-note"&gt;&lt;i class="fa-solid fa-check-circle"&gt;&lt;/i&gt; ${b.source}</div>
+</div>
+</div>
+`).join('');
+
+const quizSelector = document.getElementById('quizSelector');
+approvedQuizzes.forEach(qz => {
+const opt = document.createElement('option');
+opt.value = qz.id;
+opt.textContent = qz.title;
+quizSelector.appendChild(opt);
+});
+
+let activeQuiz = [];
+function drawQuiz(id) {
+const qz = approvedQuizzes.find(item => item.id === id) || approvedQuizzes[0];
+activeQuiz = qz.questions;
+document.getElementById('quizSourceBadge').innerHTML = <i class="fa-solid fa-certificate"&gt;&lt;/i&gt;${qz.source}; document.getElementById('quizResultBox').style.display = 'none'; document.getElementById('quizBody').innerHTML = qz.questions.map((item, idx) =&gt;
+<div class="q-box">
+<h4>{item.q}</h4>
+latex
+{item.options.map((op, oIdx) =&gt; ` &lt;label class="choice-row"&gt; &lt;input type="radio" name="q_
+
+{idx}" value="{op}</span>
+</label>
+).join('')} &lt;div class="answer-note" id="note_${idx}">
+<i class="fa-solid fa-lightbulb" style="color:var(--gold)"></i> <strong>التفسير:</strong> ${item.explain} &lt;/div&gt; &lt;/div&gt;).join('');
+}
+
+quizSelector.addEventListener('change', e => drawQuiz(e.target.value));
+document.getElementById('resetQuizBtn').addEventListener('click', () => drawQuiz(quizSelector.value));
+
+document.getElementById('evalQuizBtn').addEventListener('click', function () {
+let score = 0;
+activeQuiz.forEach((item, idx) => {
+const picked = document.querySelector(input[name="q_${idx}"]:checked); const note = document.getElementById(note_${idx});
+if (note) note.style.display = 'block';
+if (picked && Number(picked.value) === item.correct) score++;
+});
+const total = activeQuiz.length;
+const pct = Math.round((score / total) * 100);
+const box = document.getElementById('quizResultBox');
+box.style.display = 'block';
+box.style.background = pct >= 50 ? 'rgba(16, 185, 129, 0.16)' : 'rgba(245, 158, 11, 0.16)';
+box.style.color = pct >= 50 ? '#6ee7b7' : '#fde68a';
+box.innerHTML = <i class="fa-solid fa-award"&gt;&lt;/i&gt; نتيجتك: ${score} من ${total} (${pct}%)`;
+});
+
+let mins = 25;
+let secs = 25 * 60;
+let intervalId = null;
+
+function syncClock() {
+const m = String(Math.floor(secs / 60)).padStart(2, '0');
+const s = String(secs % 60).padStart(2, '0');
+document.getElementById('clockText').textContent = ``${m}:${s};
+}
+
+document.querySelectorAll('.chip-btn[data-mins]').forEach(btn => {
+btn.addEventListener('click', function () {
+clearInterval(intervalId);
+intervalId = null;
+mins = Number(this.dataset.mins);
+secs = mins * 60;
+document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+this.classList.add('active');
+document.getElementById('clockHint').textContent = تم ضبط الوقت على${mins} دقيقة`;
+syncClock();
+});
+});
+
+document.getElementById('customMinsBtn').addEventListener('click', function () {
+const raw = prompt('أدخل عدد الدقائق:', '40');
+const n = parseInt(raw, 10);
+if (!isNaN(n) && n > 0 && n <= 240) {
+clearInterval(intervalId);
+intervalId = null;
+mins = n;
+secs = mins * 60;
+document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+this.classList.add('active');
+document.getElementById('clockHint').textContent = تم ضبط الوقت على ${mins} دقيقة`;
+syncClock();
+}
+});
+
+document.getElementById('startClockBtn').addEventListener('click', function () {
+if (intervalId) return;
+document.getElementById('clockHint').textContent = 'جاري المذاكرة...';
+intervalId = setInterval(() => {
+if (secs > 0) {
+secs--;
+syncClock();
+} else {
+clearInterval(intervalId);
+intervalId = null;
+document.getElementById('doneCount').textContent = Number(document.getElementById('doneCount').textContent) + 1;
+document.getElementById('minsCount').textContent = Number(document.getElementById('minsCount').textContent) + mins;
+document.getElementById('clockHint').textContent = 'انتهت الجلسة!';
+secs = mins * 60;
+syncClock();
+}
+}, 1000);
+});
+
+document.getElementById('stopClockBtn').addEventListener('click', function () {
+clearInterval(intervalId);
+intervalId = null;
+document.getElementById('clockHint').textContent = 'تم الإيقاف المؤقت';
+});
+
+document.getElementById('resetClockBtn').addEventListener('click', function () {
+clearInterval(intervalId);
+intervalId = null;
+secs = mins * 60;
+document.getElementById('clockHint').textContent = 'تمت إعادة الضبط';
+syncClock();
+});
+
+const tasks = ['مراجعة الفيزياء', 'حل كويز اليوم'];
+function renderTaskList() {
+document.getElementById('taskList').innerHTML = tasks.map((t, idx) => &lt;li&gt; &lt;span&gt;&lt;i class="fa-regular fa-circle-check" style="color:var(--emerald); margin-left:8px;"&gt;&lt;/i&gt;${t}</span>
+<button type="button" onclick="delTask(${idx})" style="background:none; border:none; color:var(--rose); cursor:pointer;">
+<i class="fa-solid fa-trash"></i>
+</button>
+</li>
+`).join('');
+}
+
+window.delTask = function (i) {
+tasks.splice(i, 1);
+renderTaskList();
+};
+
+document.getElementById('addTaskBtn').addEventListener('click', function () {
+const inp = document.getElementById('taskField');
+if (!inp.value.trim()) return;
+tasks.push(inp.value.trim());
+inp.value = '';
+renderTaskList();
+});
+
+drawQuiz(approvedQuizzes[0].id);
+syncClock();
+renderTaskList();
+</script>
+</body>
+</html>
